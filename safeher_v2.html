@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeHer — Women Safety App</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8264A;
+  --red-dark: #B81C38;
+  --red-light: #FFE8ED;
+  --navy: #0D1B3E;
+  --navy-mid: #1A2F5E;
+  --blue: #1A73E8;
+  --blue-light: #E8F0FE;
+  --white: #FFFFFF;
+  --gray: #F4F6FA;
+  --gray2: #E2E6EF;
+  --text: #1A1A2E;
+  --muted: #6B7280;
+  --success: #12B76A;
+  --warning: #F59E0B;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(13,27,62,0.10);
+  --accent: #E8264A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #F0F2F8; color: var(--text); min-height: 100vh; }
+
+/* NAV */
+.nav {
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 60px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+}
+.nav-logo { font-family:'Baloo 2',cursive; font-weight:800; font-size:22px; color:#fff; }
+.nav-logo span { color: var(--accent); }
+.nav-tabs { display:flex; gap:2px; overflow-x:auto; }
+.nav-tab {
+  background:none; border:none; color:rgba(255,255,255,0.6);
+  font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+  padding:7px 11px; border-radius:8px; cursor:pointer; transition:all 0.2s; white-space:nowrap;
+}
+.nav-tab:hover { background:rgba(255,255,255,0.1); color:#fff; }
+.nav-tab.active { background:var(--accent); color:#fff; }
+.nav-right { display:flex; align-items:center; gap:10px; }
+.lang-btn {
+  background:rgba(255,255,255,0.12); border:none; color:#fff;
+  font-size:12px; font-weight:600; padding:5px 10px; border-radius:8px;
+  cursor:pointer; transition:all 0.2s;
+}
+.lang-btn:hover { background:rgba(255,255,255,0.2); }
+.nav-user {
+  width:34px; height:34px; border-radius:50%;
+  background:var(--accent); display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-size:14px; cursor:pointer; flex-shrink:0;
+}
+
+/* SCREENS */
+.screen { display:none; padding:24px 20px; max-width:960px; margin:0 auto; }
+.screen.active { display:block; animation:fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* CARD */
+.card { background:#fff; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); margin-bottom:18px; }
+.card-title { font-family:'Baloo 2',cursive; font-size:17px; font-weight:700; color:var(--navy); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.card-title .icon { width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; }
+
+/* BUTTONS */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 22px; border-radius:11px; border:none; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { filter:brightness(0.9); transform:translateY(-1px); box-shadow:0 6px 18px rgba(232,38,74,0.3); }
+.btn-secondary { background:var(--navy); color:#fff; }
+.btn-outline { background:none; border:2px solid var(--accent); color:var(--accent); }
+.btn-outline:hover { background:var(--red-light); }
+.btn-sm { padding:7px 14px; font-size:12px; border-radius:8px; }
+.btn-full { width:100%; }
+.btn-danger { background:#FEE2E2; color:var(--red); border:none; }
+
+/* FORMS */
+.form-group { margin-bottom:14px; }
+.form-label { display:block; font-size:12px; font-weight:600; color:var(--navy); margin-bottom:5px; }
+.form-input { width:100%; padding:11px 14px; border:2px solid var(--gray2); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--text); transition:border-color 0.2s; background:var(--gray); }
+.form-input:focus { outline:none; border-color:var(--accent); background:#fff; }
+.form-input.error { border-color:var(--red); background:var(--red-light); }
+.form-input.valid { border-color:var(--success); }
+.error-msg { font-size:11px; color:var(--red); margin-top:3px; font-weight:500; }
+.valid-msg { font-size:11px; color:var(--success); margin-top:3px; font-weight:500; }
+textarea.form-input { resize:vertical; min-height:90px; }
+select.form-input { appearance:none; }
+
+/* BADGES */
+.badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:600; }
+.badge-red { background:var(--red-light); color:var(--red); }
+.badge-blue { background:var(--blue-light); color:var(--blue); }
+.badge-green { background:#D1FAE5; color:#065F46; }
+.badge-yellow { background:#FEF3C7; color:#92400E; }
+
+/* TOGGLE */
+.toggle { width:42px; height:22px; border-radius:11px; background:var(--gray2); border:none; cursor:pointer; position:relative; transition:background 0.2s; flex-shrink:0; }
+.toggle.on { background:var(--success); }
+.toggle::after { content:''; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.2); transition:left 0.2s; }
+.toggle.on::after { left:22px; }
+
+/* TOAST */
+.toast { display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:11px 22px; border-radius:30px; font-size:13px; font-weight:500; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.2); white-space:nowrap; }
+.toast.show { display:block; animation:toastIn 0.3s ease; }
+@keyframes toastIn { from{opacity:0;transform:translateX(-50%) translateY(14px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+
+/* MODAL OVERLAY */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(13,27,62,0.55); z-index:500; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
+.modal-overlay.show { display:flex; }
+.modal-box { background:#fff; border-radius:22px; padding:28px 24px; max-width:380px; width:92%; animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); max-height:90vh; overflow-y:auto; }
+@keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+.modal-title { font-family:'Baloo 2',cursive; font-size:20px; font-weight:800; color:var(--navy); margin-bottom:16px; }
+
+/* SOS */
+.sos-hero { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%); border-radius:22px; padding:28px 20px; display:flex; flex-direction:column; align-items:center; margin-bottom:18px; position:relative; overflow:hidden; }
+.sos-hero::before { content:''; position:absolute; top:-50px; right:-50px; width:180px; height:180px; background:radial-gradient(circle,rgba(232,38,74,0.2) 0%,transparent 70%); border-radius:50%; }
+.sos-hero-title { font-family:'Baloo 2',cursive; font-size:12px; color:rgba(255,255,255,0.6); letter-spacing:2px; text-transform:uppercase; margin-bottom:22px; }
+.sos-btn { width:170px; height:170px; border-radius:50%; background:var(--accent); border:none; color:#fff; font-family:'Baloo 2',cursive; font-size:34px; font-weight:800; cursor:pointer; box-shadow:0 0 0 16px rgba(232,38,74,0.18),0 0 0 32px rgba(232,38,74,0.08),0 16px 48px rgba(232,38,74,0.4); transition:all 0.2s; position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+.sos-btn:hover { transform:scale(1.05); box-shadow:0 0 0 20px rgba(232,38,74,0.22),0 0 0 40px rgba(232,38,74,0.1),0 20px 60px rgba(232,38,74,0.5); }
+.sos-btn:active { transform:scale(0.97); }
+.sos-btn-sub { font-size:11px; font-weight:400; opacity:0.85; letter-spacing:1px; }
+.sos-status { margin-top:18px; color:rgba(255,255,255,0.75); font-size:13px; font-weight:500; text-align:center; }
+.sos-status strong { color:#fff; }
+
+/* QUICK ACTIONS */
+.quick-actions { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:18px; }
+.quick-btn { background:#fff; border-radius:14px; padding:14px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; box-shadow:var(--shadow); border:2px solid transparent; transition:all 0.2s; text-align:center; }
+.quick-btn:hover { border-color:var(--accent); transform:translateY(-2px); }
+.quick-btn .qicon { font-size:26px; }
+.quick-btn .qlabel { font-size:11px; font-weight:600; color:var(--navy); }
+.quick-btn .qsub { font-size:10px; color:var(--muted); }
+
+/* HELPLINE */
+.helpline-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+.helpline-btn { display:flex; align-items:center; gap:10px; background:#fff; border-radius:12px; padding:13px; box-shadow:var(--shadow); cursor:pointer; border:2px solid transparent; transition:all 0.2s; }
+.helpline-btn:hover { border-color:var(--accent); }
+.helpline-num { font-weight:800; font-size:18px; font-family:'Baloo 2',cursive; color:var(--accent); }
+.helpline-label { font-size:10px; color:var(--muted); font-weight:500; }
+
+/* LOGIN */
+.login-wrap { max-width:400px; margin:0 auto; }
+.login-logo { font-family:'Baloo 2',cursive; font-size:38px; font-weight:800; color:var(--navy); text-align:center; }
+.login-logo span { color:var(--accent); }
+.phone-row { display:flex; gap:8px; }
+.phone-prefix { background:var(--gray); border:2px solid var(--gray2); border-radius:10px; padding:11px 12px; font-size:14px; font-weight:600; color:var(--navy); white-space:nowrap; }
+.otp-row { display:flex; gap:8px; justify-content:center; margin:14px 0; }
+.otp-box { width:48px; height:52px; border:2px solid var(--gray2); border-radius:10px; text-align:center; font-size:20px; font-weight:700; color:var(--navy); background:var(--gray); transition:border-color 0.2s; }
+.otp-box:focus { outline:none; border-color:var(--accent); background:#fff; }
+.demo-otp-hint { background:#FEF3C7; border-radius:10px; padding:10px 14px; font-size:12px; color:#92400E; text-align:center; margin:10px 0; font-weight:500; }
+
+/* GUARDIANS */
+.guardian-card { display:flex; align-items:center; gap:12px; background:#fff; border-radius:14px; padding:15px; box-shadow:var(--shadow); border-left:5px solid transparent; margin-bottom:10px; }
+.guardian-card.primary { border-left-color:var(--accent); }
+.guardian-card.secondary { border-left-color:var(--blue); }
+.guardian-card.emergency { border-left-color:var(--warning); }
+.guardian-avatar { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--red-light),#FFD0DA); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+
+/* LOCATION */
+.map-placeholder { background:linear-gradient(135deg,#E8F0FE,#D1E3FC); border-radius:18px; height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; position:relative; overflow:hidden; margin-bottom:14px; }
+.map-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(26,115,232,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(26,115,232,0.08) 1px,transparent 1px); background-size:30px 30px; }
+.map-pin { width:52px; height:52px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 0 0 12px rgba(232,38,74,0.15),0 8px 24px rgba(232,38,74,0.4); z-index:1; animation:pinPulse 2s ease-in-out infinite; }
+@keyframes pinPulse { 0%,100%{box-shadow:0 0 0 12px rgba(232,38,74,0.15),0 8px 24px rgba(232,38,74,0.4)} 50%{box-shadow:0 0 0 20px rgba(232,38,74,0.08),0 8px 24px rgba(232,38,74,0.4)} }
+.map-coords { font-size:12px; color:var(--navy); font-weight:600; z-index:1; background:#fff; padding:5px 13px; border-radius:20px; box-shadow:var(--shadow); }
+
+/* AREA CARD */
+.area-card { background:#fff; border-radius:14px; padding:15px; box-shadow:var(--shadow); margin-bottom:12px; display:flex; gap:12px; align-items:flex-start; }
+.area-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.safe-bar { display:flex; gap:3px; margin-top:5px; }
+.safe-segment { height:5px; flex:1; border-radius:3px; background:var(--gray2); }
+.safe-segment.g { background:var(--success); }
+.safe-segment.y { background:var(--warning); }
+.safe-segment.r { background:var(--red); }
+
+/* PROFILE */
+.profile-header { background:linear-gradient(135deg,var(--navy),var(--navy-mid)); border-radius:20px; padding:24px 20px; display:flex; align-items:center; gap:18px; margin-bottom:18px; color:#fff; }
+.profile-avatar-big { width:70px; height:70px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',cursive; font-size:30px; font-weight:800; color:#fff; flex-shrink:0; box-shadow:0 0 0 4px rgba(255,255,255,0.2); cursor:pointer; }
+.settings-item { display:flex; align-items:center; gap:12px; background:#fff; padding:14px 16px; cursor:pointer; transition:background 0.15s; border-radius:10px; margin-bottom:3px; }
+.settings-item:hover { background:var(--gray); }
+
+/* THEME PICKER */
+.theme-options { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.theme-dot { width:36px; height:36px; border-radius:50%; cursor:pointer; border:3px solid transparent; transition:all 0.2s; }
+.theme-dot.active { border-color:var(--navy); transform:scale(1.15); }
+
+/* COMPLAINT */
+.complaint-card { background:#fff; border-radius:14px; padding:16px; box-shadow:var(--shadow); margin-bottom:12px; }
+.file-upload { border:2px dashed var(--gray2); border-radius:12px; padding:20px; text-align:center; cursor:pointer; transition:all 0.2s; }
+.file-upload:hover { border-color:var(--accent); background:var(--red-light); }
+
+/* SOS ALERT */
+.alert-overlay { display:none; position:fixed; inset:0; background:rgba(13,27,62,0.6); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.alert-overlay.show { display:flex; }
+.alert-box { background:#fff; border-radius:24px; padding:30px 26px; max-width:340px; width:90%; text-align:center; animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.alert-timer { font-size:52px; font-weight:800; color:var(--accent); font-family:'Baloo 2',cursive; }
+
+/* TIMELINE */
+.timeline { position:relative; padding-left:22px; }
+.timeline::before { content:''; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--gray2); }
+.timeline-item { position:relative; margin-bottom:14px; }
+.timeline-dot { position:absolute; left:-19px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid #fff; box-shadow:0 0 0 2px var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Safe<span>Her</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('home')">🏠 <span class="t">Home</span></button>
+    <button class="nav-tab" onclick="showScreen('login')">🔐 <span class="t">Login</span></button>
+    <button class="nav-tab" onclick="showScreen('guardians')">👥 <span class="t">Guardians</span></button>
+    <button class="nav-tab" onclick="showScreen('complaint')">📋 <span class="t">Complaint</span></button>
+    <button class="nav-tab" onclick="showScreen('location')">📍 <span class="t">Location</span></button>
+    <button class="nav-tab" onclick="showScreen('review')">⭐ <span class="t">Review</span></button>
+    <button class="nav-tab" onclick="showScreen('profile')">👤 <span class="t">Profile</span></button>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">🌐 <span id="langLabel">EN</span></button>
+    <div class="nav-user" id="navAvatar" onclick="showScreen('profile')">?</div>
+  </div>
+</nav>
+
+<!-- ══ SCREEN: HOME ══ -->
+<div id="screen-home" class="screen active">
+  <div class="sos-hero">
+    <div class="sos-hero-title" data-en="Emergency Alert System" data-ta="அவசர எச்சரிக்கை அமைப்பு">Emergency Alert System</div>
+    <button class="sos-btn" onclick="triggerSOS()">
+      SOS
+      <span class="sos-btn-sub" data-en="PRESS & HOLD" data-ta="அழுத்து">PRESS & HOLD</span>
+    </button>
+    <div class="sos-status">
+      <span data-en="Guardians:" data-ta="காவலர்கள்:">Guardians:</span>
+      <strong id="guardianCountDisplay">0 Active</strong> &nbsp;|&nbsp;
+      GPS: <strong>✓ On</strong>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <div class="quick-btn" onclick="callNum('112')">
+      <div class="qicon">🚔</div>
+      <div class="qlabel" data-en="Police" data-ta="காவல்துறை">Police</div>
+      <div class="qsub">112</div>
+    </div>
+    <div class="quick-btn" onclick="callNum('181')">
+      <div class="qicon">🆘</div>
+      <div class="qlabel" data-en="Women Help" data-ta="பெண்கள் உதவி">Women Help</div>
+      <div class="qsub">181</div>
+    </div>
+    <div class="quick-btn" onclick="callNum('108')">
+      <div class="qicon">🚑</div>
+      <div class="qlabel" data-en="Ambulance" data-ta="ஆம்புலன்ஸ்">Ambulance</div>
+      <div class="qsub">108</div>
+    </div>
+  </div>
+
+  <div class="helpline-row">
+    <div class="helpline-btn" onclick="callNum('100')">
+      <div><div class="helpline-num">100</div><div class="helpline-label" data-en="Police Emergency" data-ta="காவல் அவசரம்">Police Emergency</div></div>
+    </div>
+    <div class="helpline-btn" onclick="callNum('1091')">
+      <div><div class="helpline-num">1091</div><div class="helpline-label" data-en="Women Helpline" data-ta="பெண்கள் உதவி">Women Helpline</div></div>
+    </div>
+    <div class="helpline-btn" onclick="callNum('181')">
+      <div><div class="helpline-num">181</div><div class="helpline-label" data-en="TN Women" data-ta="தமிழ்நாடு பெண்கள்">TN Women</div></div>
+    </div>
+    <div class="helpline-btn" onclick="callNum('1098')">
+      <div><div class="helpline-num">1098</div><div class="helpline-label" data-en="Child Helpline" data-ta="குழந்தை உதவி">Child Helpline</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#FEE2E2">🔔</div><span data-en="Recent Activity" data-ta="சமீபத்திய செயல்பாடு">Recent Activity</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">✓</div>
+        <div><div style="font-size:13px;font-weight:600" data-en="Location shared with guardian" data-ta="காவலருடன் இடம் பகிரப்பட்டது">Location shared with guardian</div><div style="font-size:11px;color:var(--muted)">Today, 2:30 PM</div></div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">⚠️</div>
+        <div><div style="font-size:13px;font-weight:600" data-en="High-Risk Zone alert" data-ta="அதிக ஆபத்து மண்டல எச்சரிக்கை">High-Risk Zone alert</div><div style="font-size:11px;color:var(--muted)">Today, 11:45 AM</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: LOGIN ══ -->
+<div id="screen-login" class="screen">
+  <div class="login-wrap">
+    <div style="text-align:center;padding:16px 0 22px">
+      <div class="login-logo">Safe<span>Her</span></div>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px" data-en="Tamil Nadu Women Safety App" data-ta="தமிழ்நாடு பெண்கள் பாதுகாப்பு பயன்பாடு">Tamil Nadu Women Safety App</div>
+    </div>
+
+    <div class="card" id="loginStep1">
+      <div class="card-title"><div class="icon" style="background:#FEE2E2">📱</div><span data-en="Enter Mobile Number" data-ta="மொபைல் எண் உள்ளிடு">Enter Mobile Number</span></div>
+      <div class="form-group">
+        <label class="form-label" data-en="10-digit Indian Mobile Number" data-ta="10 இலக்க இந்திய மொபைல் எண்">10-digit Indian Mobile Number</label>
+        <div class="phone-row">
+          <div class="phone-prefix">🇮🇳 +91</div>
+          <input type="tel" id="phoneInput" class="form-input" placeholder="9876543210" maxlength="10" oninput="validatePhone(this)">
+        </div>
+        <div id="phoneError" class="error-msg" style="display:none">❌ <span data-en="Enter valid 10-digit number (start with 6-9)" data-ta="செல்லுபடியான 10 இலக்க எண் உள்ளிடு">Enter valid 10-digit number (start with 6-9)</span></div>
+        <div id="phoneValid" class="valid-msg" style="display:none">✓ <span data-en="Valid Indian number" data-ta="செல்லுபடியான இந்திய எண்">Valid Indian number</span></div>
+      </div>
+      <div style="background:var(--red-light);border-radius:10px;padding:11px;font-size:11px;color:#8B1A2E;margin-bottom:14px">
+        🔒 <strong data-en="Kavalan Fix:" data-ta="கவலன் திருத்தம்:">Kavalan Fix:</strong> <span data-en="Only 10-digit numbers allowed. No 13-digit entry!" data-ta="10 இலக்க எண்கள் மட்டுமே அனுமதிக்கப்படும்!">Only 10-digit numbers allowed. No 13-digit entry!</span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="sendOTP()" data-en="Send OTP →" data-ta="OTP அனுப்பு →">Send OTP →</button>
+    </div>
+
+    <div class="card" id="loginStep2" style="display:none">
+      <div class="card-title"><div class="icon" style="background:#D1FAE5">✅</div><span data-en="Enter OTP" data-ta="OTP உள்ளிடு">Enter OTP</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:6px">OTP sent to <strong id="otpPhoneShow"></strong></p>
+      <div class="demo-otp-hint">
+        🎓 <strong data-en="Demo Mode:" data-ta="டெமோ முறை:">Demo Mode:</strong> <span data-en="Enter 123456 to login" data-ta="உள்நுழைய 123456 உள்ளிடு">Enter 123456 to login</span>
+      </div>
+      <div class="otp-row">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,0)">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,1)">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,2)">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,3)">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,4)">
+        <input type="tel" class="otp-box" maxlength="1" oninput="otpNext(this,5)">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="verifyOTP()" data-en="Verify & Login" data-ta="சரிபார்த்து உள்நுழை">Verify & Login</button>
+      <div style="text-align:center;margin-top:10px">
+        <button style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer" onclick="backToStep1()">← <span data-en="Change Number" data-ta="எண் மாற்று">Change Number</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: GUARDIANS ══ -->
+<div id="screen-guardians" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div>
+      <h2 style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--navy)" data-en="My Guardians" data-ta="என் காவலர்கள்">My Guardians</h2>
+      <p style="font-size:12px;color:var(--muted)" id="guardianCountText">0 of 5 added</p>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openAddGuardian()" data-en="+ Add" data-ta="+ சேர்">+ Add</button>
+  </div>
+
+  <div id="guardianList"></div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="card-title"><div class="icon" style="background:#FEF3C7">⚠️</div><span data-en="Alert Order" data-ta="எச்சரிக்கை வரிசை">Alert Order</span></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px" data-en="SOS triggered → Guardians alerted in order:" data-ta="SOS தூண்டப்பட்டது → காவலர்கள் வரிசையில் எச்சரிக்கை:">SOS triggered → Guardians alerted in order:</p>
+    <div id="alertOrder" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: COMPLAINT ══ -->
+<div id="screen-complaint" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div>
+      <h2 style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--navy)" data-en="Complaints" data-ta="புகார்கள்">Complaints</h2>
+      <p style="font-size:12px;color:var(--muted)" data-en="File & track police complaints" data-ta="காவல் புகார்களை தாக்கல் செய்து கண்காணி">File & track police complaints</p>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="toggleComplaintForm()" data-en="+ New" data-ta="+ புதியது">+ New</button>
+  </div>
+
+  <div id="complaintFormSection" style="display:none">
+    <div class="card">
+      <div class="card-title"><div class="icon" style="background:#FEE2E2">📋</div><span data-en="New Complaint" data-ta="புதிய புகார்">New Complaint</span></div>
+      <div class="form-group">
+        <label class="form-label" data-en="Incident Type" data-ta="சம்பவ வகை">Incident Type</label>
+        <select class="form-input" id="incidentType">
+          <option data-en="Select..." data-ta="தேர்ந்தெடு...">Select...</option>
+          <option data-en="Harassment" data-ta="துன்புறுத்தல்">Harassment</option>
+          <option data-en="Stalking" data-ta="பின்தொடர்தல்">Stalking</option>
+          <option data-en="Physical Assault" data-ta="உடல் தாக்குதல்">Physical Assault</option>
+          <option data-en="Cybercrime" data-ta="இணைய குற்றம்">Cybercrime</option>
+          <option data-en="Domestic Violence" data-ta="குடும்ப வன்முறை">Domestic Violence</option>
+          <option data-en="Eve Teasing" data-ta="இராட்டினம்">Eve Teasing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-en="Describe the Incident" data-ta="சம்பவத்தை விவரி">Describe the Incident</label>
+        <textarea class="form-input" id="complaintDesc" data-en-placeholder="What happened, when and where..." data-ta-placeholder="என்ன நடந்தது, எப்போது எங்கே..." placeholder="What happened, when and where..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-en="Location of Incident" data-ta="சம்பவ இடம்">Location of Incident</label>
+        <input type="text" class="form-input" id="complaintLocation" data-en-placeholder="e.g. Bus Stand, Platform 3" data-ta-placeholder="எ.கா. பேருந்து நிலையம், தளம் 3" placeholder="e.g. Bus Stand, Platform 3">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-en="Anonymous Complaint?" data-ta="அநாமதேய புகார்?">Anonymous Complaint?</label>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+          <button class="toggle on" id="anonToggle" onclick="this.classList.toggle('on');updateAnonLabel()"></button>
+          <span style="font-size:13px" id="anonLabel" data-en="Yes — identity hidden" data-ta="ஆம் — அடையாளம் மறைக்கப்பட்டது">Yes — identity hidden</span>
+        </div>
+      </div>
+      <div class="file-upload" onclick="showToast('📎 Attach photo/video evidence')">
+        <div style="font-size:24px;margin-bottom:6px">📎</div>
+        <div style="font-size:13px;font-weight:600;color:var(--navy)" data-en="Attach Evidence" data-ta="ஆதாரம் இணை">Attach Evidence</div>
+        <div style="font-size:11px;color:var(--muted)" data-en="Photo / Video / Audio" data-ta="புகைப்படம் / வீடியோ / ஒலி">Photo / Video / Audio</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-outline" style="flex:1" onclick="toggleComplaintForm()" data-en="Cancel" data-ta="ரத்து செய்">Cancel</button>
+        <button class="btn btn-primary" style="flex:2" onclick="submitComplaint()" data-en="Submit to Police →" data-ta="காவலுக்கு சமர்ப்பி →">Submit to Police →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="complaintList">
+    <div class="complaint-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--blue)">CMP20240001</div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-top:2px" data-en="Harassment at Bus Stop" data-ta="பேருந்து நிறுத்தத்தில் துன்புறுத்தல்">Harassment at Bus Stop</div>
+        </div>
+        <span class="badge badge-yellow" data-en="In Progress" data-ta="நடவடிக்கையில்">In Progress</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px" data-en="Verbal harassment near bus stand at 8 PM." data-ta="இரவு 8 மணிக்கு பேருந்து நிலையத்தில் வாய் வழக்கு.">Verbal harassment near bus stand at 8 PM.</div>
+      <div style="height:4px;background:var(--gray2);border-radius:4px;margin-bottom:8px"><div style="width:50%;height:100%;border-radius:4px;background:var(--warning)"></div></div>
+      <div style="font-size:11px;color:var(--muted);display:flex;gap:14px"><span>📅 12 Apr 2024</span><span>🚔 <span data-en="Town Police" data-ta="நகர காவல்">Town Police</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: LOCATION ══ -->
+<div id="screen-location" class="screen">
+  <h2 style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:14px" data-en="📍 Live Location" data-ta="📍 நேரடி இடம்">📍 Live Location</h2>
+  <div class="map-placeholder">
+    <div class="map-grid"></div>
+    <div class="map-pin">📍</div>
+    <div class="map-coords" id="coordsDisplay" data-en="Fetching location..." data-ta="இடம் கண்டறிகிறது...">Fetching location...</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px" id="guardianShareList"></div>
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E8F0FE">🕐</div><span data-en="Location History (24 hrs)" data-ta="இட வரலாறு (24 மணி)">Location History (24 hrs)</span></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div style="font-size:10px;color:var(--muted)">Now</div><div style="font-size:13px;font-weight:600">📍 <span data-en="Current Location" data-ta="தற்போதைய இடம்">Current Location</span></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div style="font-size:10px;color:var(--muted)">2:30 PM</div><div style="font-size:13px;font-weight:600">🏪 <span data-en="Market Area" data-ta="சந்தை பகுதி">Market Area</span></div></div>
+      <div class="timeline-item"><div class="timeline-dot" style="background:var(--success)"></div><div style="font-size:10px;color:var(--muted)">8:00 AM</div><div style="font-size:13px;font-weight:600">🏠 <span data-en="Home (Safe)" data-ta="வீடு (பாதுகாப்பான)">Home (Safe)</span></div></div>
+    </div>
+  </div>
+  <button class="btn btn-secondary btn-full" onclick="getLocation()" data-en="🔄 Refresh Location" data-ta="🔄 இடம் புதுப்பி">🔄 Refresh Location</button>
+</div>
+
+<!-- ══ SCREEN: REVIEW ══ -->
+<div id="screen-review" class="screen">
+  <h2 style="font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:14px" data-en="⭐ Area Safety Reviews" data-ta="⭐ பகுதி பாதுகாப்பு மதிப்பீடு">⭐ Area Safety Reviews</h2>
+
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:16px;padding:18px;color:#fff;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:11px;opacity:0.7;margin-bottom:3px" data-en="NEAREST POLICE STATION" data-ta="அருகிலுள்ள காவல் நிலையம்">NEAREST POLICE STATION</div>
+      <div style="font-size:16px;font-weight:700" data-en="Town Police Station" data-ta="நகர காவல் நிலையம்">Town Police Station</div>
+      <div style="font-size:12px;opacity:0.75;margin-top:3px">📍 0.8 km · ⏱ 8 <span data-en="min" data-ta="நிமிடம்">min</span></div>
+    </div>
+    <button class="btn btn-sm" style="background:#fff;color:var(--navy)" onclick="callNum('100')">📞 <span data-en="Call" data-ta="அழை">Call</span></button>
+  </div>
+
+  <div class="area-card">
+    <div class="area-icon" style="background:#FEE2E2">🚌</div>
+    <div style="flex:1">
+      <div style="font-weight:700;font-size:14px;color:var(--navy)" data-en="Bus Stand Area" data-ta="பேருந்து நிலைய பகுதி">Bus Stand Area</div>
+      <div style="font-weight:700;font-size:16px;color:var(--warning)">★ 2.8 <span style="font-size:12px;font-weight:400;color:var(--muted)">/ 5</span></div>
+      <div class="safe-bar"><div class="safe-segment r"></div><div class="safe-segment r"></div><div class="safe-segment y"></div><div class="safe-segment"></div><div class="safe-segment"></div></div>
+      <span class="badge badge-red" style="margin-top:6px;font-size:10px" data-en="⚠️ High Risk" data-ta="⚠️ அதிக ஆபத்து">⚠️ High Risk</span>
+    </div>
+  </div>
+
+  <div class="area-card">
+    <div class="area-icon" style="background:#D1FAE5">🏪</div>
+    <div style="flex:1">
+      <div style="font-weight:700;font-size:14px;color:var(--navy)" data-en="Main Market (Day)" data-ta="முக்கிய சந்தை (பகல்)">Main Market (Day)</div>
+      <div style="font-weight:700;font-size:16px;color:var(--success)">★ 4.1 <span style="font-size:12px;font-weight:400;color:var(--muted)">/ 5</span></div>
+      <div class="safe-bar"><div class="safe-segment g"></div><div class="safe-segment g"></div><div class="safe-segment g"></div><div class="safe-segment g"></div><div class="safe-segment"></div></div>
+      <span class="badge badge-green" style="margin-top:6px;font-size:10px" data-en="✓ Safe" data-ta="✓ பாதுகாப்பானது">✓ Safe</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E8F0FE">✍️</div><span data-en="Rate an Area" data-ta="ஒரு பகுதியை மதிப்பிடு">Rate an Area</span></div>
+    <div class="form-group">
+      <label class="form-label" data-en="Area Name" data-ta="பகுதி பெயர்">Area Name</label>
+      <input type="text" class="form-input" id="reviewArea" data-en-placeholder="e.g. Railway Station at Night" data-ta-placeholder="எ.கா. இரவில் ரயில் நிலையம்" placeholder="e.g. Railway Station at Night">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Safety Rating" data-ta="பாதுகாப்பு மதிப்பு">Safety Rating</label>
+      <div id="areaStars" style="display:flex;gap:4px;font-size:28px;cursor:pointer;margin-top:4px">
+        <span onclick="rateArea(1)">☆</span><span onclick="rateArea(2)">☆</span><span onclick="rateArea(3)">☆</span><span onclick="rateArea(4)">☆</span><span onclick="rateArea(5)">☆</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Anonymous Comment" data-ta="அநாமதேய கருத்து">Anonymous Comment</label>
+      <textarea class="form-input" id="reviewComment" data-en-placeholder="Share your experience..." data-ta-placeholder="உங்கள் அனுபவத்தை பகிரவும்..." placeholder="Share your experience..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="submitReview()" data-en="Submit Anonymously →" data-ta="அநாமதேயமாக சமர்ப்பி →">Submit Anonymously →</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: PROFILE ══ -->
+<div id="screen-profile" class="screen">
+  <div class="profile-header">
+    <div class="profile-avatar-big" id="profileAvatarBig" onclick="openEditProfile()">?</div>
+    <div>
+      <div style="font-family:'Baloo 2',cursive;font-size:22px;font-weight:700" id="profileDisplayName">Your Name</div>
+      <div style="font-size:13px;opacity:0.75;margin-top:2px" id="profileDisplayPhone">Not set</div>
+      <div style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.15);border-radius:20px;padding:3px 10px;font-size:11px;margin-top:6px">✓ <span data-en="Aadhaar Verified" data-ta="ஆதார் சரிபார்க்கப்பட்டது">Aadhaar Verified</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#D1FAE5">🎨</div><span data-en="App Theme Color" data-ta="பயன்பாட்டு கருப்பொருள் நிறம்">App Theme Color</span></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px" data-en="Pick your accent color:" data-ta="உங்கள் நிறத்தை தேர்ந்தெடு:">Pick your accent color:</p>
+    <div class="theme-options">
+      <div class="theme-dot active" style="background:#E8264A" onclick="setTheme('#E8264A','#B81C38','#FFE8ED')" title="Red (Default)"></div>
+      <div class="theme-dot" style="background:#1A73E8" onclick="setTheme('#1A73E8','#1557B0','#E8F0FE')" title="Blue"></div>
+      <div class="theme-dot" style="background:#7C3AED" onclick="setTheme('#7C3AED','#5B21B6','#EDE9FE')" title="Purple"></div>
+      <div class="theme-dot" style="background:#059669" onclick="setTheme('#059669','#047857','#D1FAE5')" title="Green"></div>
+      <div class="theme-dot" style="background:#D97706" onclick="setTheme('#D97706','#B45309','#FEF3C7')" title="Orange"></div>
+      <div class="theme-dot" style="background:#DB2777" onclick="setTheme('#DB2777','#BE185D','#FCE7F3')" title="Pink"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#D1FAE5">🔒</div><span data-en="Security Status" data-ta="பாதுகாப்பு நிலை">Security Status</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <div style="display:flex;align-items:center;gap:5px;background:#D1FAE5;color:#065F46;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600">✓ 2FA</div>
+      <div style="display:flex;align-items:center;gap:5px;background:#D1FAE5;color:#065F46;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600">✓ AES-256</div>
+      <div style="display:flex;align-items:center;gap:5px;background:#D1FAE5;color:#065F46;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600">✓ HTTPS</div>
+      <div style="display:flex;align-items:center;gap:5px;background:#D1FAE5;color:#065F46;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:600">✓ <span data-en="Auto-logout 30min" data-ta="தானியங்கி வெளியேறு">Auto-logout 30min</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:#E8F0FE">⚙️</div><span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></div>
+    <div class="settings-item" onclick="openEditProfile()">
+      <span style="font-size:18px">👤</span>
+      <span style="flex:1;font-size:14px;font-weight:500" data-en="Edit Profile (Name, Phone)" data-ta="சுயவிவரம் திருத்து (பெயர், தொலைபேசி)">Edit Profile (Name, Phone)</span>
+      <span style="color:var(--muted)">›</span>
+    </div>
+    <div class="settings-item" onclick="toggleLang()">
+      <span style="font-size:18px">🌐</span>
+      <span style="flex:1;font-size:14px;font-weight:500" data-en="Language: English / தமிழ்" data-ta="மொழி: English / தமிழ்">Language: English / தமிழ்</span>
+      <span style="color:var(--muted)">›</span>
+    </div>
+    <div class="settings-item" onclick="showToast('Notifications settings')">
+      <span style="font-size:18px">🔔</span>
+      <span style="flex:1;font-size:14px;font-weight:500" data-en="Notifications" data-ta="அறிவிப்புகள்">Notifications</span>
+      <span style="color:var(--muted)">›</span>
+    </div>
+    <div class="settings-item" onclick="showToast('DigiLocker linking...')">
+      <span style="font-size:18px">🏛️</span>
+      <span style="flex:1;font-size:14px;font-weight:500" data-en="Link DigiLocker" data-ta="DigiLocker இணை">Link DigiLocker</span>
+      <span style="color:var(--muted)">›</span>
+    </div>
+    <div class="settings-item" onclick="showToast('Logged out!')">
+      <span style="font-size:18px">🚪</span>
+      <span style="flex:1;font-size:14px;font-weight:500;color:var(--red)" data-en="Logout" data-ta="வெளியேறு">Logout</span>
+      <span style="color:var(--red)">›</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center" class="card">
+    <div><div style="font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--accent)" id="statGuardians">0</div><div style="font-size:11px;color:var(--muted)" data-en="Guardians" data-ta="காவலர்கள்">Guardians</div></div>
+    <div><div style="font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--blue)" id="statComplaints">1</div><div style="font-size:11px;color:var(--muted)" data-en="Complaints" data-ta="புகார்கள்">Complaints</div></div>
+    <div><div style="font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:var(--success)">5</div><div style="font-size:11px;color:var(--muted)" data-en="Reviews" data-ta="மதிப்பீடுகள்">Reviews</div></div>
+  </div>
+
+  <div style="text-align:center;font-size:11px;color:var(--muted);padding:10px">SafeHer v2.0 · <span data-en="Tamil Nadu Women Safety" data-ta="தமிழ்நாடு பெண்கள் பாதுகாப்பு">Tamil Nadu Women Safety</span><br><span data-en="Protected under IT Act 2000" data-ta="IT சட்டம் 2000 கீழ் பாதுகாக்கப்பட்டது">Protected under IT Act 2000</span></div>
+</div>
+
+<!-- ══ MODAL: EDIT PROFILE ══ -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal-box">
+    <div class="modal-title" data-en="✏️ Edit Profile" data-ta="✏️ சுயவிவரம் திருத்து">✏️ Edit Profile</div>
+    <div class="form-group">
+      <label class="form-label" data-en="Your Name" data-ta="உங்கள் பெயர்">Your Name</label>
+      <input type="text" class="form-input" id="editName" data-en-placeholder="e.g. Priya Devi" data-ta-placeholder="எ.கா. பிரியா தேவி" placeholder="e.g. Priya Devi">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Mobile Number (10 digits)" data-ta="மொபைல் எண் (10 இலக்கம்)">Mobile Number (10 digits)</label>
+      <div class="phone-row">
+        <div class="phone-prefix">+91</div>
+        <input type="tel" class="form-input" id="editPhone" maxlength="10" oninput="validateEditPhone(this)" data-en-placeholder="9876543210" data-ta-placeholder="9876543210" placeholder="9876543210">
+      </div>
+      <div id="editPhoneError" class="error-msg" style="display:none">❌ <span data-en="Invalid number" data-ta="தவறான எண்">Invalid number</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="City" data-ta="நகரம்">City</label>
+      <input type="text" class="form-input" id="editCity" data-en-placeholder="e.g. Tirunelveli" data-ta-placeholder="எ.கா. திருநெல்வேலி" placeholder="e.g. Tirunelveli">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="College Name" data-ta="கல்லூரி பெயர்">College Name</label>
+      <input type="text" class="form-input" id="editCollege" data-en-placeholder="e.g. ABC Engineering College" data-ta-placeholder="எ.கா. ABC பொறியியல் கல்லூரி" placeholder="e.g. ABC Engineering College">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('editProfileModal')" data-en="Cancel" data-ta="ரத்து">Cancel</button>
+      <button class="btn btn-primary" style="flex:2" onclick="saveProfile()" data-en="Save Profile ✓" data-ta="சேமி ✓">Save Profile ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: ADD GUARDIAN ══ -->
+<div class="modal-overlay" id="addGuardianModal">
+  <div class="modal-box">
+    <div class="modal-title" data-en="👥 Add Guardian" data-ta="👥 காவலர் சேர்">👥 Add Guardian</div>
+    <div class="form-group">
+      <label class="form-label" data-en="Guardian's Name" data-ta="காவலரின் பெயர்">Guardian's Name</label>
+      <input type="text" class="form-input" id="gName" data-en-placeholder="e.g. Amma (Mother)" data-ta-placeholder="எ.கா. அம்மா" placeholder="e.g. Amma (Mother)">
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Guardian's Mobile Number" data-ta="காவலரின் மொபைல் எண்">Guardian's Mobile Number</label>
+      <div class="phone-row">
+        <div class="phone-prefix">+91</div>
+        <input type="tel" class="form-input" id="gPhone" maxlength="10" oninput="validateGPhone(this)" placeholder="9876543210">
+      </div>
+      <div id="gPhoneError" class="error-msg" style="display:none">❌ <span data-en="Invalid 10-digit number" data-ta="தவறான 10 இலக்க எண்">Invalid 10-digit number</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Relationship" data-ta="உறவு">Relationship</label>
+      <select class="form-input" id="gRelation">
+        <option data-en="Mother" data-ta="அம்மா">Mother</option>
+        <option data-en="Father" data-ta="அப்பா">Father</option>
+        <option data-en="Sister" data-ta="அக்கா/தங்கை">Sister</option>
+        <option data-en="Brother" data-ta="அண்ணன்/தம்பி">Brother</option>
+        <option data-en="Friend" data-ta="நண்பர்">Friend</option>
+        <option data-en="Husband" data-ta="கணவர்">Husband</option>
+        <option data-en="Other" data-ta="மற்றவர்">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" data-en="Priority Level" data-ta="முன்னுரிமை நிலை">Priority Level</label>
+      <select class="form-input" id="gPriority">
+        <option value="primary" data-en="Primary (Alert First)" data-ta="முதல் (முதலில் எச்சரிக்கை)">Primary (Alert First)</option>
+        <option value="secondary" data-en="Secondary (Alert Second)" data-ta="இரண்டாவது">Secondary (Alert Second)</option>
+        <option value="emergency" data-en="Emergency (Last Resort)" data-ta="அவசரகால (கடைசி)">Emergency (Last Resort)</option>
+      </select>
+    </div>
+    <div class="demo-otp-hint" data-en="🎓 Demo: Guardian OTP will be 123456" data-ta="🎓 டெமோ: காவலர் OTP 123456 ஆகும்">🎓 Demo: Guardian OTP will be 123456</div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('addGuardianModal')" data-en="Cancel" data-ta="ரத்து">Cancel</button>
+      <button class="btn btn-primary" style="flex:2" onclick="addGuardian()" data-en="Send OTP →" data-ta="OTP அனுப்பு →">Send OTP →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SOS OVERLAY ══ -->
+<div class="alert-overlay" id="sosOverlay">
+  <div class="alert-box">
+    <div style="font-size:52px">🚨</div>
+    <div class="alert-timer" id="sosTimer">5</div>
+    <div style="font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:8px" data-en="SOS Alert Triggered!" data-ta="SOS எச்சரிக்கை தூண்டப்பட்டது!">SOS Alert Triggered!</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6">
+      <span data-en="Live location sent to guardians." data-ta="காவலர்களுக்கு நேரடி இடம் அனுப்பப்பட்டது.">Live location sent to guardians.</span><br>
+      <span data-en="Auto-calling Police 112 in" data-ta="காவல் 112 தானாக அழைக்கிறது">Auto-calling Police 112 in</span> <span id="timerText">5</span>s
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" style="flex:1" onclick="cancelSOS()" data-en="Cancel" data-ta="ரத்து">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="callNow()" data-en="📞 Call Now" data-ta="📞 இப்போது அழை">📞 Call Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let userData = { name: '', phone: '', city: '', college: '' };
+let guardians = [];
+let currentLang = 'en';
+let sosInterval = null;
+
+// ── SCREENS ──
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  const names = ['home','login','guardians','complaint','location','review','profile'];
+  const idx = names.indexOf(name);
+  if (idx >= 0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (name === 'guardians') renderGuardians();
+  if (name === 'location') renderShareList();
+  if (name === 'location') getLocation();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── LANGUAGE ──
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ta' : 'en';
+  document.getElementById('langLabel').textContent = currentLang === 'en' ? 'EN' : 'தமிழ்';
+  applyLang();
+  showToast(currentLang === 'ta' ? '🌐 தமிழ் மொழி தேர்ந்தெடுக்கப்பட்டது' : '🌐 English selected');
+}
+
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang + '-placeholder');
+    if (val) el.placeholder = val;
+  });
+}
+
+// ── THEME ──
+function setTheme(accent, dark, light) {
+  document.documentElement.style.setProperty('--accent', accent);
+  document.documentElement.style.setProperty('--red', accent);
+  document.documentElement.style.setProperty('--red-dark', dark);
+  document.documentElement.style.setProperty('--red-light', light);
+  document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+  event.target.classList.add('active');
+  showToast('🎨 Theme updated!');
+}
+
+// ── MODALS ──
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── PROFILE EDIT ──
+function openEditProfile() {
+  document.getElementById('editName').value = userData.name;
+  document.getElementById('editPhone').value = userData.phone;
+  document.getElementById('editCity').value = userData.city;
+  document.getElementById('editCollege').value = userData.college;
+  openModal('editProfileModal');
+}
+
+function validateEditPhone(input) {
+  const val = input.value.replace(/\D/g,'');
+  input.value = val;
+  const err = document.getElementById('editPhoneError');
+  if (val.length > 0 && (val.length !== 10 || !/^[6-9]\d{9}$/.test(val))) {
+    err.style.display = 'block'; input.classList.add('error');
+  } else {
+    err.style.display = 'none'; input.classList.remove('error');
+    if (val.length === 10) input.classList.add('valid');
+  }
+}
+
+function saveProfile() {
+  const name = document.getElementById('editName').value.trim();
+  const phone = document.getElementById('editPhone').value.trim();
+  const city = document.getElementById('editCity').value.trim();
+  const college = document.getElementById('editCollege').value.trim();
+  if (!name) { showToast('❌ Enter your name!'); return; }
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) { showToast('❌ Invalid phone number!'); return; }
+  userData = { name, phone, city, college };
+  updateProfileDisplay();
+  closeModal('editProfileModal');
+  showToast('✓ Profile saved successfully!');
+}
+
+function updateProfileDisplay() {
+  const initial = userData.name ? userData.name.charAt(0).toUpperCase() : '?';
+  document.getElementById('profileAvatarBig').textContent = initial;
+  document.getElementById('navAvatar').textContent = initial;
+  document.getElementById('profileDisplayName').textContent = userData.name || 'Your Name';
+  document.getElementById('profileDisplayPhone').textContent = userData.phone ? '+91 ' + userData.phone : 'Not set';
+}
+
+// ── PHONE VALIDATION ──
+function validatePhone(input) {
+  const val = input.value.replace(/\D/g,'');
+  input.value = val;
+  const err = document.getElementById('phoneError');
+  const ok = document.getElementById('phoneValid');
+  if (!val) { err.style.display='none'; ok.style.display='none'; input.classList.remove('error','valid'); return; }
+  if (val.length === 10 && /^[6-9]\d{9}$/.test(val)) {
+    err.style.display='none'; ok.style.display='block';
+    input.classList.remove('error'); input.classList.add('valid');
+  } else {
+    ok.style.display='none'; err.style.display='block';
+    input.classList.remove('valid'); input.classList.add('error');
+  }
+}
+
+// ── OTP ──
+function sendOTP() {
+  const phone = document.getElementById('phoneInput').value;
+  if (!/^[6-9]\d{9}$/.test(phone)) { showToast('❌ Enter a valid 10-digit number!'); return; }
+  document.getElementById('otpPhoneShow').textContent = '+91 ' + phone;
+  document.getElementById('loginStep1').style.display = 'none';
+  document.getElementById('loginStep2').style.display = 'block';
+  showToast('✓ OTP sent to +91 ' + phone + ' (Demo: use 123456)');
+}
+
+function backToStep1() {
+  document.getElementById('loginStep1').style.display = 'block';
+  document.getElementById('loginStep2').style.display = 'none';
+}
+
+function otpNext(input, idx) {
+  input.value = input.value.replace(/\D/g,'').slice(-1);
+  const boxes = document.querySelectorAll('.otp-box');
+  if (input.value && idx < 5) boxes[idx+1].focus();
+  // Auto verify when all 6 filled
+  const otp = Array.from(boxes).map(b => b.value).join('');
+  if (otp.length === 6) {
+    setTimeout(() => {
+      if (otp === '123456') {
+        showToast('✓ Login successful! Welcome!');
+        setTimeout(() => showScreen('home'), 800);
+      } else {
+        showToast('❌ Wrong OTP! Demo: use 123456');
+        boxes.forEach(b => { b.value=''; b.classList.add('error'); });
+        setTimeout(() => boxes.forEach(b => b.classList.remove('error')), 1500);
+        boxes[0].focus();
+      }
+    }, 200);
+  }
+}
+
+function verifyOTP() {
+  const boxes = document.querySelectorAll('.otp-box');
+  const otp = Array.from(boxes).map(b => b.value).join('');
+  if (otp === '123456') {
+    showToast('✓ Login successful! Welcome!');
+    setTimeout(() => showScreen('home'), 800);
+  } else {
+    showToast('❌ Wrong OTP! Demo mode: use 123456');
+  }
+}
+
+// ── GUARDIANS ──
+function validateGPhone(input) {
+  const val = input.value.replace(/\D/g,'');
+  input.value = val;
+  const err = document.getElementById('gPhoneError');
+  if (val.length > 0 && (val.length !== 10 || !/^[6-9]\d{9}$/.test(val))) {
+    err.style.display='block'; input.classList.add('error');
+  } else {
+    err.style.display='none'; input.classList.remove('error');
+    if (val.length === 10) input.classList.add('valid');
+  }
+}
+
+function openAddGuardian() {
+  if (guardians.length >= 5) { showToast('Maximum 5 guardians allowed!'); return; }
+  document.getElementById('gName').value = '';
+  document.getElementById('gPhone').value = '';
+  openModal('addGuardianModal');
+}
+
+function addGuardian() {
+  const name = document.getElementById('gName').value.trim();
+  const phone = document.getElementById('gPhone').value.trim();
+  const relation = document.getElementById('gRelation').value;
+  const priority = document.getElementById('gPriority').value;
+  if (!name) { showToast('❌ Enter guardian name!'); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { showToast('❌ Enter valid 10-digit number!'); return; }
+  guardians.push({ name, phone, relation, priority, verified: true });
+  updateGuardianStats();
+  renderGuardians();
+  renderShareList();
+  closeModal('addGuardianModal');
+  showToast('✓ ' + name + ' added as guardian!');
+}
+
+function removeGuardian(idx) {
+  const name = guardians[idx].name;
+  guardians.splice(idx, 1);
+  updateGuardianStats();
+  renderGuardians();
+  renderShareList();
+  showToast('Guardian ' + name + ' removed.');
+}
+
+function updateGuardianStats() {
+  document.getElementById('guardianCountText').textContent = guardians.length + ' of 5 added';
+  document.getElementById('guardianCountDisplay').textContent = guardians.length + ' Active';
+  document.getElementById('statGuardians').textContent = guardians.length;
+}
+
+const priorityColors = { primary: 'var(--accent)', secondary: 'var(--blue)', emergency: 'var(--warning)' };
+const priorityEmojis = { primary: '👑', secondary: '⭐', emergency: '🆘' };
+
+function renderGuardians() {
+  const list = document.getElementById('guardianList');
+  const order = document.getElementById('alertOrder');
+  if (guardians.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--muted);font-size:14px">No guardians added yet.<br>Tap + Add to add your first guardian.</div>';
+    order.innerHTML = '<div style="font-size:13px;color:var(--muted)">No guardians added yet.</div>';
+    return;
+  }
+  list.innerHTML = guardians.map((g, i) => `
+    <div class="guardian-card ${g.priority}" style="border-left-color:${priorityColors[g.priority]}">
+      <div class="guardian-avatar">${priorityEmojis[g.priority]}</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:14px;color:var(--navy)">${g.name}</div>
+        <div style="font-size:12px;color:var(--muted)">📱 ${g.phone} · ${g.relation}</div>
+        <div style="margin-top:5px;display:flex;gap:5px">
+          <span class="badge badge-${g.priority==='primary'?'red':g.priority==='secondary'?'blue':'yellow'}">${g.priority}</span>
+          <span class="badge badge-green">✓ Verified</span>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="removeGuardian(${i})">🗑</button>
+    </div>
+  `).join('');
+  const sorted = [...guardians].sort((a,b) => ['primary','secondary','emergency'].indexOf(a.priority) - ['primary','secondary','emergency'].indexOf(b.priority));
+  order.innerHTML = sorted.map((g, i) => `
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+      <span style="width:22px;height:22px;background:${priorityColors[g.priority]};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0">${i+1}</span>
+      ${g.name} — SMS + Call
+    </div>
+  `).join('');
+}
+
+function renderShareList() {
+  const div = document.getElementById('guardianShareList');
+  if (guardians.length === 0) {
+    div.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted);padding:10px">Add guardians first to share location</div>';
+    return;
+  }
+  div.innerHTML = guardians.map(g => `
+    <div style="background:#fff;border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)">
+      <div style="font-size:22px">${priorityEmojis[g.priority]}</div>
+      <div style="flex:1"><div style="font-size:12px;font-weight:700">${g.name}</div><div style="font-size:10px;color:var(--muted)">Live sharing</div></div>
+      <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+    </div>
+  `).join('');
+}
+
+// ── COMPLAINT ──
+let showingComplaintForm = false;
+function toggleComplaintForm() {
+  showingComplaintForm = !showingComplaintForm;
+  document.getElementById('complaintFormSection').style.display = showingComplaintForm ? 'block' : 'none';
+}
+function updateAnonLabel() {
+  const on = document.getElementById('anonToggle').classList.contains('on');
+  document.getElementById('anonLabel').textContent = on ? 'Yes — identity hidden' : 'No — with my name';
+}
+function submitComplaint() {
+  const type = document.getElementById('incidentType').value;
+  const desc = document.getElementById('complaintDesc').value.trim();
+  if (type === 'Select...' || type === 'தேர்ந்தெடு...') { showToast('❌ Select incident type!'); return; }
+  if (!desc) { showToast('❌ Describe the incident!'); return; }
+  const id = 'CMP' + Date.now().toString().slice(-6);
+  showToast('✓ Complaint ' + id + ' filed! SMS updates will follow.');
+  document.getElementById('statComplaints').textContent = parseInt(document.getElementById('statComplaints').textContent) + 1;
+  toggleComplaintForm();
+}
+
+// ── LOCATION ──
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const lat = pos.coords.latitude.toFixed(5);
+        const lon = pos.coords.longitude.toFixed(5);
+        document.getElementById('coordsDisplay').textContent = lat + ', ' + lon;
+        showToast('✓ Location updated!');
+      },
+      () => {
+        document.getElementById('coordsDisplay').textContent = '8.71673, 77.74009 (Tirunelveli)';
+      }
+    );
+  }
+}
+
+// ── SOS ──
+function triggerSOS() {
+  document.getElementById('sosOverlay').classList.add('show');
+  let count = 5;
+  document.getElementById('sosTimer').textContent = count;
+  document.getElementById('timerText').textContent = count;
+  sosInterval = setInterval(() => {
+    count--;
+    document.getElementById('sosTimer').textContent = count;
+    document.getElementById('timerText').textContent = count;
+    if (count <= 0) {
+      clearInterval(sosInterval);
+      document.getElementById('sosOverlay').classList.remove('show');
+      showToast('🚨 Police called! ' + guardians.length + ' guardians alerted!');
+    }
+  }, 1000);
+}
+function cancelSOS() {
+  clearInterval(sosInterval);
+  document.getElementById('sosOverlay').classList.remove('show');
+  showToast('SOS cancelled.');
+}
+function callNow() {
+  clearInterval(sosInterval);
+  document.getElementById('sosOverlay').classList.remove('show');
+  showToast('📞 Calling Police 112...');
+}
+function callNum(n) { showToast('📞 Dialling ' + n + '...'); }
+
+// ── REVIEW ──
+function rateArea(n) {
+  const stars = document.querySelectorAll('#areaStars span');
+  stars.forEach((s,i) => s.textContent = i < n ? '⭐' : '☆');
+}
+function submitReview() {
+  const area = document.getElementById('reviewArea').value.trim();
+  const comment = document.getElementById('reviewComment').value.trim();
+  if (!area) { showToast('❌ Enter area name!'); return; }
+  showToast('✓ Review submitted anonymously! Thank you.');
+  document.getElementById('reviewArea').value = '';
+  document.getElementById('reviewComment').value = '';
+  document.querySelectorAll('#areaStars span').forEach(s => s.textContent = '☆');
+}
+
+// ── INIT ──
+getLocation();
+renderGuardians();
+</script>
+</body>
+</html>
